@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1180" viewBox="0 0 1700 1180" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0a7d5a"/></marker>
+    <style>
+      .t{font-size:15px;fill:#222}
+      .s{font-size:12.5px;fill:#444}
+      .h{font-size:18px;font-weight:700;fill:#111}
+      .w{stroke:#c0392b;stroke-width:2.2;fill:none}
+      .wb{stroke:#1f4e9e;stroke-width:2.2;fill:none}
+      .wg{stroke:#555;stroke-width:2;fill:none;stroke-dasharray:6 4}
+      .m{stroke:#0a7d5a;stroke-width:2.4;fill:none}
+      .box{fill:#fafafa;stroke:#333;stroke-width:1.6}
+      .pin{font-size:13px;fill:#111;font-family:monospace}
+    </style>
+  </defs>
+  <rect width="1700" height="1180" fill="#fff"/>
+  <text x="850" y="40" text-anchor="middle" style="font-size:26px;font-weight:700">EXOLAUNCH 8" 소형위성 분리 어댑터 — 전기·기계 계통도 (사진 기반 추정)</text>
+  <text x="850" y="66" text-anchor="middle" class="s">S/N 표기: C0804BA21F003 · 핀 배정/전기값은 예시이며 실제 값은 Exolaunch ICD/User Manual로 반드시 확인</text>
+
+  <!-- ============ LV side ============ -->
+  <rect x="30" y="110" width="300" height="520" rx="8" class="box"/>
+  <text x="180" y="138" text-anchor="middle" class="h">발사체(LV) 측</text>
+  <text x="180" y="158" text-anchor="middle" class="s">Sequencer / Separation Avionics</text>
+
+  <rect x="55" y="185" width="250" height="110" rx="6" fill="#fdecea" stroke="#c0392b"/>
+  <text x="70" y="207" class="t">FIRE 채널 A (Primary)</text>
+  <text x="70" y="227" class="s">ARM 릴레이 → FIRE 스위치</text>
+  <text x="70" y="245" class="s">정전류/정전압 구동 + 전류 제한</text>
+  <text x="70" y="263" class="s">출력: ACT_A+ / ACT_A−</text>
+  <text x="70" y="281" class="s">(점화 전 R-check 저전류 루프 측정)</text>
+
+  <rect x="55" y="310" width="250" height="110" rx="6" fill="#fdecea" stroke="#c0392b"/>
+  <text x="70" y="332" class="t">FIRE 채널 B (Redundant)</text>
+  <text x="70" y="352" class="s">독립 전원/독립 ARM</text>
+  <text x="70" y="370" class="s">출력: ACT_B+ / ACT_B−</text>
+  <text x="70" y="388" class="s">A 실패 시 또는 동시 점화</text>
+
+  <rect x="55" y="435" width="250" height="110" rx="6" fill="#eaf0fb" stroke="#1f4e9e"/>
+  <text x="70" y="457" class="t">분리 확인 텔레메트리</text>
+  <text x="70" y="477" class="s">SEP1 / SEP2 접점 상태 입력</text>
+  <text x="70" y="495" class="s">풀업 → 접점 개방 = "분리됨"</text>
+  <text x="70" y="513" class="s">(2중화, 2-of-2 판정 권장)</text>
+
+  <rect x="55" y="560" width="250" height="50" rx="6" fill="#f2f2f2" stroke="#555"/>
+  <text x="70" y="590" class="t">Chassis GND / 실드</text>
+
+  <!-- harness -->
+  <text x="398" y="292" text-anchor="middle" class="s">LV 하니스</text><text x="398" y="308" text-anchor="middle" class="s">(트위스트 페어+실드)</text>
+
+  <!-- ============ Connector J1 ============ -->
+  <rect x="490" y="150" width="120" height="480" rx="8" fill="#e9e9e9" stroke="#222" stroke-width="2"/>
+  <text x="550" y="176" text-anchor="middle" class="h">J1</text>
+  <text x="550" y="195" text-anchor="middle" class="s">D-sub 9 (추정)</text>
+  <text x="550" y="650" text-anchor="middle" class="s">액추에이터 하우징 측면</text>
+  <text x="550" y="667" text-anchor="middle" class="s">(사진2 우측 커넥터)</text>
+
+  <!-- pins: y positions -->
+  <g class="pin">
+    <text x="500" y="226">1 ACT_A+</text>
+    <text x="500" y="266">2 ACT_A−</text>
+    <text x="500" y="336">3 ACT_B+</text>
+    <text x="500" y="376">4 ACT_B−</text>
+    <text x="500" y="456">5 SEP1_C</text>
+    <text x="500" y="486">6 SEP1_NC</text>
+    <text x="500" y="526">7 SEP2_C</text>
+    <text x="500" y="556">8 SEP2_NC</text>
+    <text x="500" y="596">9 SHIELD</text>
+  </g>
+
+  <!-- LV -> J1 wires -->
+  <path class="w" d="M305 222 H490"/><path class="w" d="M305 262 H490"/>
+  <path class="w" d="M305 332 H490"/><path class="w" d="M305 372 H490"/>
+  <path class="wb" d="M305 452 H490"/><path class="wb" d="M305 482 H490"/>
+  <path class="wb" d="M305 522 H490"/><path class="wb" d="M305 538 H380 V552 H490"/>
+  <path class="wg" d="M305 592 H490"/>
+
+  <!-- ============ Actuator housing ============ -->
+  <rect x="680" y="110" width="520" height="580" rx="10" fill="#f7f7f7" stroke="#111" stroke-width="2"/>
+  <rect x="680" y="110" width="520" height="34" rx="10" fill="#222"/>
+  <text x="940" y="133" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#5ee0c0">"LAUNCH" 카본 커버 액추에이터 하우징 (분리 메커니즘 구동부)</text>
+
+  <!-- J1 -> internal wires -->
+  <path class="w" d="M610 222 H760"/><path class="w" d="M610 262 H760"/>
+  <path class="w" d="M610 332 H760"/><path class="w" d="M610 372 H760"/>
+  <path class="wb" d="M610 452 H760"/><path class="wb" d="M610 482 H760"/>
+  <path class="wb" d="M610 522 H760"/><path class="wb" d="M610 552 H760"/>
+  <path class="wg" d="M610 592 H760"/>
+
+  <!-- Actuator A: resistor element between 222 & 262 -->
+  <path class="w" d="M760 222 H800 V228 l-8 4 l16 6 l-16 6 l16 6 l-16 6 l8 4 V262 H760"/>
+  <text x="830" y="232" class="t">ACT-A : 비폭발식 릴리스 소자 (주)</text>
+  <text x="830" y="252" class="s">열선/퓨즈와이어 or SMA 핀풀러 (저충격형)</text>
+  <!-- Actuator B -->
+  <path class="w" d="M760 332 H800 V338 l-8 4 l16 6 l-16 6 l16 6 l-16 6 l8 4 V372 H760"/>
+  <text x="830" y="342" class="t">ACT-B : 비폭발식 릴리스 소자 (예비)</text>
+  <text x="830" y="362" class="s">A/B 어느 쪽이든 단독으로 래치 해제 가능</text>
+
+  <!-- link to latch -->
+  <rect x="830" y="385" width="300" height="42" rx="6" fill="#e6f6f0" stroke="#0a7d5a"/>
+  <text x="980" y="411" text-anchor="middle" class="t">구속 핀 / 트리거 래치 (Hold-down)</text>
+  <path class="m" d="M800 268 V300 M800 378 V406 H830" marker-end="url(#arm)"/>
+  <path class="m" d="M800 300 V378" />
+
+  <!-- Sep switches -->
+  <text x="770" y="447" class="s">C</text>
+  <circle cx="800" cy="452" r="4" fill="#1f4e9e"/><path class="wb" d="M760 452 H796"/>
+  <path class="wb" d="M800 452 L830 470"/>
+  <circle cx="834" cy="482" r="4" fill="#1f4e9e"/><path class="wb" d="M760 482 H830"/>
+  <text x="860" y="462" class="t">SEP1 : 분리 감지 스위치 (플런저)</text>
+  <text x="860" y="482" class="s">결합 시 눌림 → 닫힘, 분리 시 개방</text>
+
+  <circle cx="800" cy="522" r="4" fill="#1f4e9e"/><path class="wb" d="M760 522 H796"/>
+  <path class="wb" d="M800 522 L830 540"/>
+  <circle cx="834" cy="552" r="4" fill="#1f4e9e"/><path class="wb" d="M760 552 H830"/>
+  <text x="860" y="532" class="t">SEP2 : 분리 감지 스위치 (예비)</text>
+  <text x="860" y="552" class="s">사진1 카본 패널 중앙의 돌출 플런저 추정</text>
+
+  <!-- chassis -->
+  <path class="wg" d="M760 592 H800 V615"/>
+  <path d="M785 615 H815 M790 621 H810 M796 627 H804" stroke="#333" stroke-width="2"/>
+  <text x="830" y="610" class="t">하우징/링 본딩 (Chassis)</text>
+  <text x="830" y="630" class="s">아노다이징 면 마스킹 → 본딩 저항 &lt; 2.5 mΩ 권장</text>
+
+  <text x="700" y="675" class="s">※ 하우징 내부는 능동 전자회로 없이 소자·스위치만 있는 수동 구성으로 추정</text>
+
+  <!-- ============ Mechanical chain ============ -->
+  <rect x="1250" y="110" width="420" height="580" rx="10" fill="#f3fbf8" stroke="#0a7d5a" stroke-width="2"/>
+  <text x="1460" y="138" text-anchor="middle" class="h">기계적 분리 체인 (사진2)</text>
+
+  <path class="m" d="M1130 406 H1250 V190 H1280" marker-end="url(#arm)"/>
+  <g class="t">
+    <rect x="1280" y="165" width="360" height="52" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="188">① 래치 해제</text><text x="1295" y="207" class="s">ACT 동작 → 구속 핀 이탈, 트리거 레버 자유화</text>
+    <rect x="1280" y="245" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="268">② 레버 링키지 + 인장 스프링</text><text x="1295" y="287" class="s">외곽 레버 2개(대형 스프링)·내측 레버 4개(소형 스프링)</text><text x="1295" y="302" class="s">가 링을 따라 회전 운동 전달</text>
+    <rect x="1280" y="335" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="358">③ 클램프 조(jaw) ×12 개방</text><text x="1295" y="377" class="s">녹색(Ti 아노다이징) 클램프 슈가 동시에 회전</text><text x="1295" y="392" class="s">→ 상부 링 부싱의 홈(그루브) 해제</text>
+    <rect x="1280" y="425" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="448">④ 상부 링(위성측) 부싱 ×12 해방</text><text x="1295" y="467" class="s">황동/스틸 그루브 부싱 12개, 원주 균등 배치</text><text x="1295" y="482" class="s">(사진1, 8" 볼트 서클)</text>
+    <rect x="1280" y="515" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="538">⑤ 분리 스프링으로 위성 사출</text><text x="1295" y="557" class="s">저충격 분리 · SEP1/SEP2 플런저 개방</text><text x="1295" y="572" class="s">→ LV에 "분리 완료" 신호</text>
+    <rect x="1280" y="605" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="628">⑥ 위성 측 Kill/Deploy 스위치</text><text x="1295" y="647" class="s">위성 자체 분리 스위치 해제 → EPS 전원 ON,</text><text x="1295" y="662" class="s">규정 시간 후 안테나 전개/RF 송신</text>
+  </g>
+  <g class="m"><path d="M1460 217 V245" marker-end="url(#arm)"/><path d="M1460 307 V335" marker-end="url(#arm)"/><path d="M1460 397 V425" marker-end="url(#arm)"/><path d="M1460 487 V515" marker-end="url(#arm)"/><path d="M1460 577 V605" marker-end="url(#arm)"/></g>
+
+  <!-- ============ Ring top view ============ -->
+  <text x="300" y="735" text-anchor="middle" class="h">링 평면 배치도 (위에서 본 모습, 추정)</text>
+  <g transform="translate(300,915) scale(0.9)">
+    <circle r="170" fill="none" stroke="#111" stroke-width="16"/>
+    <circle r="125" fill="none" stroke="#999" stroke-dasharray="4 4"/>
+    <text y="5" text-anchor="middle" class="s">내경 개구부</text>
+    <text y="24" text-anchor="middle" class="s">(위성 하면 인터페이스)</text>
+    <g id="b">
+      <circle cx="0" cy="-170" r="15" fill="#c9a96e" stroke="#5b4a26" stroke-width="2"/>
+      <circle cx="0" cy="-170" r="6" fill="#fff"/>
+    </g>
+    <use href="#b" transform="rotate(30)"/><use href="#b" transform="rotate(60)"/><use href="#b" transform="rotate(90)"/>
+    <use href="#b" transform="rotate(120)"/><use href="#b" transform="rotate(150)"/><use href="#b" transform="rotate(180)"/>
+    <use href="#b" transform="rotate(210)"/><use href="#b" transform="rotate(240)"/><use href="#b" transform="rotate(270)"/>
+    <use href="#b" transform="rotate(300)"/><use href="#b" transform="rotate(330)"/>
+    <!-- actuator housing -->
+    <rect x="-95" y="150" width="190" height="60" rx="8" fill="#222"/>
+    <text y="178" text-anchor="middle" style="font-size:13px;fill:#5ee0c0;font-weight:700">LAUNCH 하우징</text>
+    <text y="196" text-anchor="middle" style="font-size:11px;fill:#ddd">ACT-A/B · SEP1/2 · J1</text>
+    <!-- mounting tabs -->
+    <path d="M-170 -60 L-215 -95 M170 -60 L215 -95 M-150 110 L-200 160 M150 110 L200 160" stroke="#111" stroke-width="8"/>
+    <circle cx="-215" cy="-95" r="7" fill="#bbb"/><circle cx="215" cy="-95" r="7" fill="#bbb"/>
+    <circle cx="-200" cy="160" r="7" fill="#bbb"/><circle cx="200" cy="160" r="7" fill="#bbb"/>
+  </g>
+  <text x="60" y="1165" class="s">● 부싱 12개 @30° 간격 · 회색 원: 장착/핸들링 탭(구조물 고정점)</text>
+
+  <!-- ============ Notes / pin table ============ -->
+  <rect x="640" y="720" width="1030" height="440" rx="10" fill="#fffdf4" stroke="#b9a24a"/>
+  <text x="660" y="750" class="h">J1 핀 배정(예시) 및 설계 주의사항</text>
+  <g class="pin"><text x="660" y="780" font-weight="700">Pin</text><text x="720" y="780" font-weight="700">Signal</text><text x="830" y="780" font-weight="700">Type</text><text x="950" y="780" font-weight="700">비고</text><text x="660" y="800">1/2</text><text x="720" y="800">ACT_A±</text><text x="830" y="800">Power(fire)</text><text x="950" y="800">주 릴리스 소자, 트위스트 페어</text><text x="660" y="820">3/4</text><text x="720" y="820">ACT_B±</text><text x="830" y="820">Power(fire)</text><text x="950" y="820">예비 릴리스 소자, 별도 페어</text><text x="660" y="840">5/6</text><text x="720" y="840">SEP1_C/NC</text><text x="830" y="840">Dry contact</text><text x="950" y="840">분리 감지 #1 (결합 시 닫힘)</text><text x="660" y="860">7/8</text><text x="720" y="860">SEP2_C/NC</text><text x="830" y="860">Dry contact</text><text x="950" y="860">분리 감지 #2 (결합 시 닫힘)</text><text x="660" y="880">9</text><text x="720" y="880">SHIELD</text><text x="830" y="880">Chassis</text><text x="950" y="880">하니스 실드 → 하우징 본딩</text></g>
+  <g class="t">
+    <text x="660" y="915">· FIRE 라인과 SEP 감지 라인은 서로 다른 페어/실드로 분리하여 유도 점화 방지</text>
+    <text x="660" y="940">· 점화 전 무결성 체크: 저전류(수 mA) 루프 저항 측정만 허용, 점화 전류 미만 유지</text>
+    <text x="660" y="965">· ACT 구동 전류·시간(예: 수 A, 수십 ms~수 s)은 소자 종류에 따라 다름 → ICD 값 사용</text>
+    <text x="660" y="990">· SEP 스위치는 2중화, LV는 두 접점 모두 개방 시 분리 확정</text>
+    <text x="660" y="1015">· 위성 쪽은 이 어댑터와 전기적으로 연결되지 않음 (기계 인터페이스만, 부싱 12개)</text>
+    <text x="660" y="1040">· 위성 Kill switch는 위성 자체 회로(EPS)로 구성 — 어댑터 J1과 무관</text>
+    <text x="660" y="1065">· 지상 시험: ACT 대신 더미 저항 + 전류 프로브로 시퀀서 검증 후 실 소자 연결</text>
+  </g>
+  <text x="660" y="1100" class="s">범례:  <tspan fill="#c0392b">━ 점화(Power) 라인</tspan>   <tspan fill="#1f4e9e">━ 분리 감지 신호</tspan>   <tspan fill="#555">┅ 실드/섀시</tspan>   <tspan fill="#0a7d5a">━▶ 기계적 동작 전달</tspan></text>
+  <text x="660" y="1130" class="s">사진 2장만으로 작성한 추정도입니다. 내부 배선·커넥터 형식·핀아웃은 실물 분해 또는 제조사 문서로 검증이 필요합니다.</text>
+</svg>
