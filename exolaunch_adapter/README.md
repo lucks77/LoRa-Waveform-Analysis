@@ -12,3 +12,10 @@
 
 ## 주의
 핀 배정·소자 종류·전기값은 **예시/추정**입니다. 실제 비행/시험에는 Exolaunch ICD·User Manual 값을 사용하세요.
+
+## 기계 도면 (추정 형상도)
+![drawing](drawing.png)
+
+- `drawing.svg` / `drawing.png` : 평면도·정면도·단면 A-A·해제 동작 상세·부품표·표제란
+- `gen_drawing.py` : 도면 생성 스크립트 (치수 수정 후 `python3 gen_drawing.py` 재실행)
+- ⌀203.2 mm(8") 인터페이스 외 모든 치수는 REF(참고치) — 실측으로 확정 필요
