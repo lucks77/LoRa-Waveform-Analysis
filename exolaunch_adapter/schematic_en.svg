@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1180" viewBox="0 0 1700 1180" font-family="Liberation Sans, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="arm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0a7d5a"/></marker>
+    <style>
+      .t{font-size:15px;fill:#222}
+      .s{font-size:12.5px;fill:#444}
+      .h{font-size:18px;font-weight:700;fill:#111}
+      .w{stroke:#c0392b;stroke-width:2.2;fill:none}
+      .wb{stroke:#1f4e9e;stroke-width:2.2;fill:none}
+      .wg{stroke:#555;stroke-width:2;fill:none;stroke-dasharray:6 4}
+      .m{stroke:#0a7d5a;stroke-width:2.4;fill:none}
+      .box{fill:#fafafa;stroke:#333;stroke-width:1.6}
+      .pin{font-size:13px;fill:#111;font-family:monospace}
+    </style>
+  </defs>
+  <rect width="1700" height="1180" fill="#fff"/>
+  <text x="850" y="40" text-anchor="middle" style="font-size:26px;font-weight:700">EXOLAUNCH 8" Small-Sat Separation Adapter — Electrical/Mechanical System Diagram (photo-based estimate)</text>
+  <text x="850" y="66" text-anchor="middle" class="s">S/N: C0804BA21F003 · Pinout and electrical values are examples — always verify against the Exolaunch ICD/User Manual</text>
+
+  <!-- ============ LV side ============ -->
+  <rect x="30" y="110" width="300" height="520" rx="8" class="box"/>
+  <text x="180" y="138" text-anchor="middle" class="h">Launch vehicle (LV) side</text>
+  <text x="180" y="158" text-anchor="middle" class="s">Sequencer / Separation Avionics</text>
+
+  <rect x="55" y="185" width="250" height="110" rx="6" fill="#fdecea" stroke="#c0392b"/>
+  <text x="70" y="207" class="t">FIRE channel A (Primary)</text>
+  <text x="70" y="227" class="s">ARM relay → FIRE switch</text>
+  <text x="70" y="245" class="s">CC/CV drive + current limit</text>
+  <text x="70" y="263" class="s">Output: ACT_A+ / ACT_A−</text>
+  <text x="70" y="281" class="s">(pre-fire low-current R-check)</text>
+
+  <rect x="55" y="310" width="250" height="110" rx="6" fill="#fdecea" stroke="#c0392b"/>
+  <text x="70" y="332" class="t">FIRE channel B (Redundant)</text>
+  <text x="70" y="352" class="s">Independent power / ARM</text>
+  <text x="70" y="370" class="s">Output: ACT_B+ / ACT_B−</text>
+  <text x="70" y="388" class="s">Fires if A fails, or simultaneously</text>
+
+  <rect x="55" y="435" width="250" height="110" rx="6" fill="#eaf0fb" stroke="#1f4e9e"/>
+  <text x="70" y="457" class="t">Separation telemetry</text>
+  <text x="70" y="477" class="s">SEP1 / SEP2 contact state input</text>
+  <text x="70" y="495" class="s">Pull-up → open contact = "separated"</text>
+  <text x="70" y="513" class="s">(redundant, 2-of-2 vote advised)</text>
+
+  <rect x="55" y="560" width="250" height="50" rx="6" fill="#f2f2f2" stroke="#555"/>
+  <text x="70" y="590" class="t">Chassis GND / Shield</text>
+
+  <!-- harness -->
+  <text x="398" y="292" text-anchor="middle" class="s">LV harness</text><text x="398" y="308" text-anchor="middle" class="s">(twisted pair + shield)</text>
+
+  <!-- ============ Connector J1 ============ -->
+  <rect x="490" y="150" width="120" height="480" rx="8" fill="#e9e9e9" stroke="#222" stroke-width="2"/>
+  <text x="550" y="176" text-anchor="middle" class="h">J1 / J2</text>
+  <text x="550" y="195" text-anchor="middle" class="s">L/R redundant D-sub</text>
+  <text x="550" y="650" text-anchor="middle" class="s">on actuator housing sides</text>
+  <text x="550" y="667" text-anchor="middle" class="s">(left=J1 ch A, right=J2 ch B)</text>
+
+  <!-- pins: y positions -->
+  <g class="pin">
+    <text x="496" y="226">J1-1 ACT_A+</text>
+    <text x="496" y="266">J1-2 ACT_A−</text>
+    <text x="496" y="336">J2-1 ACT_B+</text>
+    <text x="496" y="376">J2-2 ACT_B−</text>
+    <text x="496" y="456">J1-5 SEP1_C</text>
+    <text x="496" y="486">J1-6 SEP1_NC</text>
+    <text x="496" y="526">J2-5 SEP2_C</text>
+    <text x="496" y="556">J2-6 SEP2_NC</text>
+    <text x="496" y="596">J1/2-9 SHLD</text>
+  </g>
+
+  <!-- LV -> J1 wires -->
+  <path class="w" d="M305 222 H490"/><path class="w" d="M305 262 H490"/>
+  <path class="w" d="M305 332 H490"/><path class="w" d="M305 372 H490"/>
+  <path class="wb" d="M305 452 H490"/><path class="wb" d="M305 482 H490"/>
+  <path class="wb" d="M305 522 H490"/><path class="wb" d="M305 538 H380 V552 H490"/>
+  <path class="wg" d="M305 592 H490"/>
+
+  <!-- ============ Actuator housing ============ -->
+  <rect x="680" y="110" width="520" height="580" rx="10" fill="#f7f7f7" stroke="#111" stroke-width="2"/>
+  <rect x="680" y="110" width="520" height="34" rx="10" fill="#222"/>
+  <text x="940" y="133" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#5ee0c0">"LAUNCH" carbon-cover actuator housing (release drive)</text>
+
+  <!-- J1 -> internal wires -->
+  <path class="w" d="M610 222 H760"/><path class="w" d="M610 262 H760"/>
+  <path class="w" d="M610 332 H760"/><path class="w" d="M610 372 H760"/>
+  <path class="wb" d="M610 452 H760"/><path class="wb" d="M610 482 H760"/>
+  <path class="wb" d="M610 522 H760"/><path class="wb" d="M610 552 H760"/>
+  <path class="wg" d="M610 592 H760"/>
+
+  <!-- Actuator A: resistor element between 222 and 262 -->
+  <path class="w" d="M760 222 H800 V228 l-8 4 l16 6 l-16 6 l16 6 l-16 6 l8 4 V262 H760"/>
+  <text x="830" y="232" class="t">ACT-A : non-explosive release device (primary)</text>
+  <text x="830" y="252" class="s">hot-wire/fuse-wire or SMA pin puller (low shock)</text>
+  <!-- Actuator B -->
+  <path class="w" d="M760 332 H800 V338 l-8 4 l16 6 l-16 6 l16 6 l-16 6 l8 4 V372 H760"/>
+  <text x="830" y="342" class="t">ACT-B : non-explosive release device (redundant)</text>
+  <text x="830" y="362" class="s">Either A or B alone releases the latch</text>
+
+  <!-- link to latch -->
+  <rect x="830" y="385" width="300" height="42" rx="6" fill="#e6f6f0" stroke="#0a7d5a"/>
+  <text x="980" y="411" text-anchor="middle" class="t">Restraint pin / trigger latch (hold-down)</text>
+  <path class="m" d="M800 268 V300 M800 378 V406 H830" marker-end="url(#arm)"/>
+  <path class="m" d="M800 300 V378" />
+
+  <!-- Sep switches -->
+  <text x="770" y="447" class="s">C</text>
+  <circle cx="800" cy="452" r="4" fill="#1f4e9e"/><path class="wb" d="M760 452 H796"/>
+  <path class="wb" d="M800 452 L830 470"/>
+  <circle cx="834" cy="482" r="4" fill="#1f4e9e"/><path class="wb" d="M760 482 H830"/>
+  <text x="860" y="462" class="t">SEP1 : separation switch (plunger)</text>
+  <text x="860" y="482" class="s">pressed when mated → closed; opens at separation</text>
+
+  <circle cx="800" cy="522" r="4" fill="#1f4e9e"/><path class="wb" d="M760 522 H796"/>
+  <path class="wb" d="M800 522 L830 540"/>
+  <circle cx="834" cy="552" r="4" fill="#1f4e9e"/><path class="wb" d="M760 552 H830"/>
+  <text x="860" y="532" class="t">SEP2 : separation switch (redundant)</text>
+  <text x="860" y="552" class="s">likely the plunger on the carbon panel (Photo 1)</text>
+
+  <!-- chassis -->
+  <path class="wg" d="M760 592 H800 V615"/>
+  <path d="M785 615 H815 M790 621 H810 M796 627 H804" stroke="#333" stroke-width="2"/>
+  <text x="830" y="610" class="t">Housing/ring bonding (chassis)</text>
+  <text x="830" y="630" class="s">mask anodizing → bonding &lt; 2.5 mΩ advised</text>
+
+  <text x="700" y="675" class="s">※ Housing assumed passive: release devices and switches only, no active electronics</text>
+
+  <!-- ============ Mechanical chain ============ -->
+  <rect x="1250" y="110" width="420" height="580" rx="10" fill="#f3fbf8" stroke="#0a7d5a" stroke-width="2"/>
+  <text x="1460" y="138" text-anchor="middle" class="h">Mechanical release chain (Photo 2)</text>
+
+  <path class="m" d="M1130 406 H1250 V190 H1280" marker-end="url(#arm)"/>
+  <g class="t">
+    <rect x="1280" y="165" width="360" height="52" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="188">① Latch release</text><text x="1295" y="207" class="s">ACT fires → restraint pin out, trigger lever free</text>
+    <rect x="1280" y="245" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="268">② Lever linkage + tension springs</text><text x="1295" y="287" class="s">2 outer levers (large springs) + 4 inner (small)</text><text x="1295" y="302" class="s">transmit rotation around the ring</text>
+    <rect x="1280" y="335" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="358">③ 12× clamp jaws open</text><text x="1295" y="377" class="s">green (anodized Ti) clamp shoes rotate together</text><text x="1295" y="392" class="s">→ releases upper-ring bushing grooves</text>
+    <rect x="1280" y="425" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="448">④ 12× upper-ring (S/C) bushings freed</text><text x="1295" y="467" class="s">12 brass/steel grooved bushings, evenly spaced</text><text x="1295" y="482" class="s">(Photo 1, 8" bolt circle)</text>
+    <rect x="1280" y="515" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="538">⑤ Separation springs eject S/C</text><text x="1295" y="557" class="s">low-shock separation · SEP1/SEP2 open</text><text x="1295" y="572" class="s">→ "separated" signal to LV</text>
+    <rect x="1280" y="605" width="360" height="62" rx="6" fill="#fff" stroke="#0a7d5a"/>
+    <text x="1295" y="628">⑥ S/C kill/deploy switches</text><text x="1295" y="647" class="s">S/C sep. switches release → EPS power ON,</text><text x="1295" y="662" class="s">antenna deploy/RF after set delay</text>
+  </g>
+  <g class="m"><path d="M1460 217 V245" marker-end="url(#arm)"/><path d="M1460 307 V335" marker-end="url(#arm)"/><path d="M1460 397 V425" marker-end="url(#arm)"/><path d="M1460 487 V515" marker-end="url(#arm)"/><path d="M1460 577 V605" marker-end="url(#arm)"/></g>
+
+  <!-- ============ Ring top view ============ -->
+  <text x="300" y="735" text-anchor="middle" class="h">Ring layout (top view, estimated)</text>
+  <g transform="translate(300,915) scale(0.9)">
+    <circle r="170" fill="none" stroke="#111" stroke-width="16"/>
+    <circle r="125" fill="none" stroke="#999" stroke-dasharray="4 4"/>
+    <text y="5" text-anchor="middle" class="s">Inner opening</text>
+    <text y="24" text-anchor="middle" class="s">(S/C bottom interface)</text>
+    <g id="b">
+      <circle cx="0" cy="-170" r="15" fill="#c9a96e" stroke="#5b4a26" stroke-width="2"/>
+      <circle cx="0" cy="-170" r="6" fill="#fff"/>
+    </g>
+    <use href="#b" transform="rotate(30)"/><use href="#b" transform="rotate(60)"/><use href="#b" transform="rotate(90)"/>
+    <use href="#b" transform="rotate(120)"/><use href="#b" transform="rotate(150)"/><use href="#b" transform="rotate(180)"/>
+    <use href="#b" transform="rotate(210)"/><use href="#b" transform="rotate(240)"/><use href="#b" transform="rotate(270)"/>
+    <use href="#b" transform="rotate(300)"/><use href="#b" transform="rotate(330)"/>
+    <!-- actuator housing -->
+    <rect x="-95" y="150" width="190" height="60" rx="8" fill="#222"/>
+    <text y="178" text-anchor="middle" style="font-size:13px;fill:#5ee0c0;font-weight:700">LAUNCH housing</text>
+    <text y="196" text-anchor="middle" style="font-size:11px;fill:#ddd">ACT-A/B · SEP1/2 · J1·J2</text>
+    <!-- mounting tabs -->
+    <path d="M-170 -60 L-215 -95 M170 -60 L215 -95 M-150 110 L-200 160 M150 110 L200 160" stroke="#111" stroke-width="8"/>
+    <circle cx="-215" cy="-95" r="7" fill="#bbb"/><circle cx="215" cy="-95" r="7" fill="#bbb"/>
+    <circle cx="-200" cy="160" r="7" fill="#bbb"/><circle cx="200" cy="160" r="7" fill="#bbb"/>
+  </g>
+  <text x="60" y="1165" class="s">● 12 bushings @30° · grey dots: mounting/handling tabs</text>
+
+  <!-- ============ Notes / pin table ============ -->
+  <rect x="640" y="720" width="1030" height="440" rx="10" fill="#fffdf4" stroke="#b9a24a"/>
+  <text x="660" y="750" class="h">J1/J2 pinout (example) — independent L/R channels and design notes</text>
+  <g class="pin"><text x="660" y="780" font-weight="700">Pin</text><text x="720" y="780" font-weight="700">Signal</text><text x="830" y="780" font-weight="700">Type</text><text x="950" y="780" font-weight="700">Note</text><text x="660" y="800">J1-1/2</text><text x="720" y="800">ACT_A±</text><text x="830" y="800">Power(fire)</text><text x="950" y="800">primary release, twisted pair</text><text x="660" y="820">J2-1/2</text><text x="720" y="820">ACT_B±</text><text x="830" y="820">Power(fire)</text><text x="950" y="820">redundant release, separate pair</text><text x="660" y="840">J1-5/6</text><text x="720" y="840">SEP1_C/NC</text><text x="830" y="840">Dry contact</text><text x="950" y="840">sep. sense #1 (closed when mated)</text><text x="660" y="860">J2-5/6</text><text x="720" y="860">SEP2_C/NC</text><text x="830" y="860">Dry contact</text><text x="950" y="860">sep. sense #2 (closed when mated)</text><text x="660" y="880">each 9</text><text x="720" y="880">SHIELD</text><text x="830" y="880">Chassis</text><text x="950" y="880">harness shield → housing bond</text></g>
+  <g class="t">
+    <text x="660" y="915">· Route FIRE and SEP lines in separate pairs/shields to prevent induced firing</text>
+    <text x="660" y="940">· Pre-fire integrity check: low-current (mA) loop resistance only, below no-fire current</text>
+    <text x="660" y="965">· ACT fire current/duration (e.g. a few A, tens of ms to seconds) depends on device → use ICD values</text>
+    <text x="660" y="990">· SEP switches are redundant; LV confirms separation when both contacts open</text>
+    <text x="660" y="1015">· No electrical link to the S/C (mechanical interface only, 12 bushings)</text>
+    <text x="660" y="1040">· S/C kill switch is part of the satellite's own EPS — independent of adapter J1/J2</text>
+    <text x="660" y="1065">· Ground test: verify sequencer with dummy loads + current probe before connecting real devices</text>
+  </g>
+  <text x="660" y="1100" class="s">Legend:  <tspan fill="#c0392b">━ fire (power) line</tspan>   <tspan fill="#1f4e9e">━ separation sense</tspan>   <tspan fill="#555">┅ shield/chassis</tspan>   <tspan fill="#0a7d5a">━▶ mechanical action</tspan></text>
+  <text x="660" y="1130" class="s">Estimated from two photos only. Internal wiring, connector type and pinout must be verified by teardown or manufacturer documents.</text>
+</svg>

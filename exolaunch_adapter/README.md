@@ -26,3 +26,8 @@
 - `mechanism.svg` / `gen_mechanism.py`
 - 좌·우 D-sub(J1/J2) = 독립 2채널. 두 릴리스 소자가 공통 구속 부재(스트랩/코드/핀)의 양끝을 **직렬**로 붙잡는 구조로 추정 → 어느 한 채널만 작동해도 해제(OR).
 - 해제 → 래치 블록 이탈 → 대형 인장 스프링이 좌·우 구동 레버 회전 → 링 링키지로 클램프 조 12개 동시 개방 → 분리 스프링이 위성 사출 → SEP1/SEP2 개방.
+
+## English versions
+- `schematic_en.svg/.png` — system diagram
+- `drawing_en.svg/.png` (`gen_drawing_en.py`) — mechanical drawing
+- `mechanism_en.svg/.png` (`gen_mechanism_en.py`) — launch actuator release/ejection mechanism
