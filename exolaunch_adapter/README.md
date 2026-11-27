@@ -19,3 +19,10 @@
 - `drawing.svg` / `drawing.png` : 평면도·정면도·단면 A-A·해제 동작 상세·부품표·표제란
 - `gen_drawing.py` : 도면 생성 스크립트 (치수 수정 후 `python3 gen_drawing.py` 재실행)
 - ⌀203.2 mm(8") 인터페이스 외 모든 치수는 REF(참고치) — 실측으로 확정 필요
+
+## Launch Actuator 해제·사출 메커니즘 (추정)
+![mechanism](mechanism.png)
+
+- `mechanism.svg` / `gen_mechanism.py`
+- 좌·우 D-sub(J1/J2) = 독립 2채널. 두 릴리스 소자가 공통 구속 부재(스트랩/코드/핀)의 양끝을 **직렬**로 붙잡는 구조로 추정 → 어느 한 채널만 작동해도 해제(OR).
+- 해제 → 래치 블록 이탈 → 대형 인장 스프링이 좌·우 구동 레버 회전 → 링 링키지로 클램프 조 12개 동시 개방 → 분리 스프링이 위성 사출 → SEP1/SEP2 개방.

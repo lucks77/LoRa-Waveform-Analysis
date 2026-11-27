@@ -108,7 +108,7 @@
 <line x1="487.2" y1="929.6" x2="580.0" y2="990.0" stroke="#000" stroke-width="0.7"/>
 <polygon points="487.2,929.6 493.1,937.0 496.4,932.0" fill="#000"/>
 <line x1="580.0" y1="990.0" x2="640.0" y2="990.0" stroke="#000" stroke-width="0.7"/>
-<text x="584.0" y="986.0" font-size="12" text-anchor="start" font-weight="400" fill="#000">J1 D-sub 9 (REF)</text>
+<text x="584.0" y="986.0" font-size="12" text-anchor="start" font-weight="400" fill="#000">J2 D-sub (우), J1은 반대편</text>
 <line x1="203.0" y1="904.0" x2="145.4" y2="878.4" stroke="#000" stroke-width="1.8"/>
 <circle cx="145.4" cy="878.4" r="4.0" stroke="#000" stroke-width="1.8" fill="none"/>
 <line x1="557.0" y1="904.0" x2="614.6" y2="878.4" stroke="#000" stroke-width="1.8"/>
@@ -270,11 +270,11 @@
 <rect x="1000" y="1174" width="40" height="22" stroke="#000" stroke-width="0.8" fill="#fff"/>
 <text x="1020.0" y="1189.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#000">7</text>
 <rect x="1040" y="1174" width="200" height="22" stroke="#000" stroke-width="0.8" fill="#fff"/>
-<text x="1140.0" y="1189.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#000">커넥터 J1</text>
+<text x="1140.0" y="1189.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#000">커넥터 J1·J2 (좌·우 이중화)</text>
 <rect x="1240" y="1174" width="260" height="22" stroke="#000" stroke-width="0.8" fill="#fff"/>
 <text x="1370.0" y="1189.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#000">D-sub 9 (REF)</text>
 <rect x="1500" y="1174" width="60" height="22" stroke="#000" stroke-width="0.8" fill="#fff"/>
-<text x="1530.0" y="1189.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#000">1</text>
+<text x="1530.0" y="1189.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#000">2</text>
 <rect x="1580" y="1020" width="195" height="225" stroke="#000" stroke-width="1.8" fill="none"/>
 <line x1="1580.0" y1="1020.0" x2="1775.0" y2="1020.0" stroke="#000" stroke-width="0.7"/>
 <text x="1586.0" y="1038.0" font-size="11" text-anchor="start" font-weight="700" fill="#000">도면명</text>

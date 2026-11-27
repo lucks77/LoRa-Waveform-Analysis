@@ -92,7 +92,7 @@ for i in range(-3,4):
 a(f'<rect x="{cx-60*S:.1f}" y="{yb-hL*S:.1f}" width="{120*S:.1f}" height="{(hL+14)*S:.1f}" stroke="#000" stroke-width="1.8" fill="#eee"/>')
 text(cx,yb-8*S,"LAUNCH ACTUATOR HOUSING",11,w="700")
 a(f'<rect x="{cx+60*S:.1f}" y="{yb-6*S:.1f}" width="{14*S:.1f}" height="{12*S:.1f}" stroke="#000" stroke-width="1.5" fill="#ccc"/>')
-leader(cx+67*S,yb+6*S,cx+200,yb+70,"J1 D-sub 9 (REF)")
+leader(cx+67*S,yb+6*S,cx+200,yb+70,"J2 D-sub (우), J1은 반대편")
 # lever arms (left/right)
 for sgn in (-1,1):
     line(cx+sgn*(Rc+wr)*S,yb-10*S,cx+sgn*(Rc+45)*S,yb-26*S)
@@ -147,7 +147,7 @@ text(dx+225,dy+185,"ACT 작동 → 레버 회전",11)
 
 # ===== PARTS LIST =====
 px,py=1000,1020
-rows=[("No","품명","재질/사양","수량"),("1","하부 링 (LV 측)","Al 7075-T7351, 흑색 아노다이징","1"),("2","클램프 조","Ti-6Al-4V, 녹색 아노다이징","12"),("3","상부 링 (S/C 측)","Al 7075, 흑색 아노다이징","1"),("4","그루브 부싱","SUS/황동, 니켈 도금","12"),("5","레버 링키지 + 인장 스프링","SUS 판재 / 스프링강","6 set"),("6","액추에이터 하우징","CFRP 커버 + Al 바디","1"),("7","커넥터 J1","D-sub 9 (REF)","1")]
+rows=[("No","품명","재질/사양","수량"),("1","하부 링 (LV 측)","Al 7075-T7351, 흑색 아노다이징","1"),("2","클램프 조","Ti-6Al-4V, 녹색 아노다이징","12"),("3","상부 링 (S/C 측)","Al 7075, 흑색 아노다이징","1"),("4","그루브 부싱","SUS/황동, 니켈 도금","12"),("5","레버 링키지 + 인장 스프링","SUS 판재 / 스프링강","6 set"),("6","액추에이터 하우징","CFRP 커버 + Al 바디","1"),("7","커넥터 J1·J2 (좌·우 이중화)","D-sub 9 (REF)","2")]
 cw=[40,200,260,60]
 for r,row in enumerate(rows):
     xx=px
